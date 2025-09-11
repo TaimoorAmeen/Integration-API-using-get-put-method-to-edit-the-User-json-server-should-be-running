@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 const UserList = () => {
   const[userData, setUserData] = useState([]);
   const[loading, setLoading] = useState(false);
+  const url = "http://localhost:3000/users";
 
   useEffect(()=>{
     setLoading(true);
@@ -11,12 +12,22 @@ const UserList = () => {
   },[]);
 
   const getUserData = async() => {
-      const url = "http://localhost:3000/users";
       let response = await fetch(url);
       response = await response.json();
-      console.log(response);
       setUserData(response);
       setLoading(false);
+  }
+
+  const deleteUser = async(id) => {
+      console.log(id);
+      let response = await fetch(url+"/"+id,{
+        method: "delete"
+      });
+      response = await response.json();
+      if(response){
+        alert("record deleted");
+        getUserData();
+      }
   }
 
   return (
@@ -26,6 +37,7 @@ const UserList = () => {
           <li>Name</li>
           <li>Age</li>
           <li>Email</li>
+          <li>Actions</li>
         </ul>
         {
           !loading ?
@@ -34,6 +46,7 @@ const UserList = () => {
                 <li>{item.name}</li>
                 <li>{item.age}</li>
                 <li>{item.email}</li>
+                <li><button onClick={()=> deleteUser(item.id)}>Delete</button></li>
             </ul>
           ))
           : <h1>Data Loading....</h1>

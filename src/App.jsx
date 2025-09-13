@@ -1,5 +1,6 @@
 import AddUser from "./AddUser";
 import "./App.css";
+import EditUser from "./EditUser";
 import UserList from "./UserList";
 import { Routes,Route, NavLink } from "react-router";
 const App = () => {
@@ -18,6 +19,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<UserList/>}/>
         <Route path="/add" element={<AddUser/>}/>
+        <Route path="/edit/:id" element={<EditUser/>}/>
       </Routes>
     </div>
   )

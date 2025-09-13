@@ -1,9 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { useEffect, useState } from "react";
 const UserList = () => {
   const[userData, setUserData] = useState([]);
   const[loading, setLoading] = useState(false);
+  const navigate = useNavigate();//from react-router
+
   const url = "http://localhost:3000/users";
 
   useEffect(()=>{
@@ -11,6 +13,8 @@ const UserList = () => {
     getUserData();
   },[]);
 
+
+  //get method
   const getUserData = async() => {
       let response = await fetch(url);
       response = await response.json();
@@ -30,6 +34,10 @@ const UserList = () => {
       }
   }
 
+  const editUser = (id) => {
+    navigate("/edit/"+id);
+  }
+
   return (
     <div>
 
@@ -46,7 +54,10 @@ const UserList = () => {
                 <li>{item.name}</li>
                 <li>{item.age}</li>
                 <li>{item.email}</li>
-                <li><button onClick={()=> deleteUser(item.id)}>Delete</button></li>
+                <li>
+                  <button onClick={()=> deleteUser(item.id)}>Delete</button>
+                  <button onClick={()=> editUser(item.id)}>Edit</button>  
+                </li>
             </ul>
           ))
           : <h1>Data Loading....</h1>
